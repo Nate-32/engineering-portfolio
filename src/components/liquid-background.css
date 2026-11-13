@@ -1,0 +1,77 @@
+.liquid-bg-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Ambient Neon Blooms */
+.ambient-glow-pink {
+  position: absolute;
+  top: 15%;
+  left: 30%;
+  width: 50vw;
+  height: 50vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(circle, rgba(255, 0, 127, 0.12) 0%, rgba(255, 0, 127, 0.02) 60%, transparent 75%);
+  filter: blur(80px);
+  border-radius: 50%;
+}
+
+.ambient-glow-cyan {
+  position: absolute;
+  top: 25%;
+  right: 5%;
+  width: 45vw;
+  height: 45vw;
+  max-width: 550px;
+  max-height: 550px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, rgba(0, 240, 255, 0.02) 60%, transparent 75%);
+  filter: blur(80px);
+  border-radius: 50%;
+}
+
+/* Technical HUD Coordinate Markers */
+.grid-marker {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--neon-cyan);
+  opacity: 0.55;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+.grid-marker::before {
+  content: '+';
+  color: var(--neon-pink);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.marker-top-left {
+  top: 90px;
+  left: 40px;
+}
+
+.marker-hero-center {
+  top: 120px;
+  left: 42%;
+}
+
+.marker-bottom-right {
+  bottom: 40px;
+  right: 60px;
+}
+
+@media (max-width: 768px) {
+  .grid-marker {
+    display: none;
+  }
+}

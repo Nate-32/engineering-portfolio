@@ -1,0 +1,102 @@
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama Local",
+      "options": {
+        "baseURL": "http://192.168.0.1:11434/v1"
+      },
+      "models": {
+        "granite4.1:8b": {
+          "name": "Granite 4.1 8B"
+        },
+        "qwen3.5:9b": {
+          "name": "Qwen 3.5 9B"
+        },
+        "qwen2.5-coder:7b": {
+          "name": "Qwen 2.5 Coder 7B"
+        },
+        "qwen2.5-coder:3b": {
+          "name": "Qwen 2.5 Coder 3B"
+        },
+        "deepseek-coder:6.7b": {
+          "name": "DeepSeek Coder 6.7B"
+        },
+        "gemma3:4b": {
+          "name": "Gemma 3 4B"
+        }
+      }
+    }
+  },
+  "model": "ollama/granite4.1:8b",
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "bash": "ask",
+    "edit": "allow",
+    "task": "allow",
+    "todowrite": "allow"
+  },
+  "agent": {
+    "architect": {
+      "description": "Main engineering coordinator. Plans tasks, explores the project, delegates code generation and implementation, coordinates agents and verifies completed work.",
+      "mode": "primary",
+      "model": "ollama/granite4.1:8b",
+      "permission": {},
+      "options": {}
+    },
+    "code-generator": {
+      "description": "Code generation specialist using DeepSeek Coder. Produces complete React, TypeScript, JavaScript and CSS code as text, along with file paths and implementation instructions. Does not perform file operations. Returns generated code to the Architect for handoff to Developer.",
+      "mode": "subagent",
+      "model": "ollama/deepseek-coder:6.7b",
+      "permission": {},
+      "options": {}
+    },
+    "developer": {
+      "description": "Implementation specialist. Receives generated code and instructions from the Architect, creates and edits project files, integrates components, runs commands and fixes implementation issues.",
+      "mode": "subagent",
+      "model": "ollama/qwen2.5-coder:3b",
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "edit": "ask",
+        "bash": "ask"
+      },
+      "options": {}
+    },
+    "quick-edit": {
+      "description": "Lightweight coding specialist for small UI changes, CSS adjustments, component fixes and simple modifications.",
+      "mode": "subagent",
+      "model": "ollama/qwen2.5-coder:3b",
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "edit": "allow",
+        "bash": "ask"
+      },
+      "options": {}
+    },
+    "reviewer": {
+      "description": "Independent code reviewer. Inspects implementation quality, TypeScript errors, bugs, architecture and regressions. Reports findings without modifying files.",
+      "mode": "subagent",
+      "model": "ollama/qwen2.5-coder:7b",
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "edit": "deny",
+        "bash": "ask"
+      },
+      "options": {}
+    }
+  }
+}

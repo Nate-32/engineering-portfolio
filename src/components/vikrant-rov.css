@@ -1,0 +1,285 @@
+/* ==========================================================================
+   VIKRANT ROV - NEON TERMINAL DASHBOARD (VICE CITY AESTHETIC)
+   ========================================================================== */
+
+.terminal-window {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  background: rgba(14, 10, 26, 0.88);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1.5px solid var(--neon-pink);
+  box-shadow: 0 0 25px rgba(255, 0, 127, 0.4),
+              0 0 50px rgba(0, 240, 255, 0.15),
+              0 20px 50px rgba(0, 0, 0, 0.8);
+  border-radius: 18px 32px 18px 32px;
+  overflow: hidden;
+  user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Window Header Bar */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: rgba(22, 14, 40, 0.95);
+  border-bottom: 1px solid rgba(255, 0, 127, 0.35);
+}
+
+.terminal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.terminal-slashes {
+  color: var(--neon-pink);
+  font-weight: 900;
+  text-shadow: 0 0 8px var(--neon-pink);
+}
+
+.terminal-sub-tag {
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.terminal-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ctrl-btn {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-family: monospace;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  color: var(--neon-cyan);
+}
+
+.ctrl-close:hover {
+  color: var(--neon-pink);
+}
+
+/* Terminal Body Grid: Left Sidebar + Center Viewport + Right Blueprints */
+.terminal-body {
+  display: grid;
+  grid-template-columns: 120px 1fr 85px;
+  gap: 0.75rem;
+  padding: 1rem;
+  min-height: 290px;
+  align-items: stretch;
+}
+
+/* Left Sub-nav Sidebar */
+.terminal-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  z-index: 5;
+}
+
+.terminal-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: rgba(24, 18, 44, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.terminal-tab-btn:hover {
+  color: #ffffff;
+  border-color: rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+.terminal-tab-btn.active {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35), 0 0 4px rgba(0, 240, 255, 0.6) inset;
+  text-shadow: 0 0 6px var(--neon-cyan);
+}
+
+/* Center Stage: CAD Renders */
+.terminal-stage {
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, rgba(28, 20, 52, 0.7) 0%, rgba(14, 10, 26, 0.95) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.08) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.75rem;
+}
+
+/* Ambient CAD Grid lines */
+.stage-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.cad-render-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.cad-render-img {
+  max-width: 95%;
+  max-height: 195px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(0, 240, 255, 0.35)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7));
+  transition: transform 0.3s ease;
+}
+
+.cad-render-wrapper:hover .cad-render-img {
+  transform: scale(1.03);
+}
+
+/* Mode Telemetry Tag Overlay */
+.stage-mode-tag {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.stage-depth-tag {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* Systems & Sensors Data views */
+.tab-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 90%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  z-index: 2;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 4px;
+}
+
+.info-label {
+  color: var(--neon-cyan);
+}
+
+.info-val {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Right Blueprint Sidebar */
+.terminal-blueprints {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: rgba(18, 12, 34, 0.6);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+}
+
+.blueprint-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.blueprint-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.5));
+}
+
+.blueprint-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--neon-cyan);
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+  .terminal-body {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .terminal-blueprints {
+    display: none;
+  }
+  .terminal-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
