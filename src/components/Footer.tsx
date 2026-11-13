@@ -1,71 +1,67 @@
+import { ArrowUp } from 'lucide-react';
+import { PROFILE_CONFIG } from '../data/portfolioData';
 import './footer.css';
 
-export default function Footer() {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+interface FooterProps {
+  onNavigate: (sectionId: string) => void;
+}
+
+export default function Footer({ onNavigate }: FooterProps) {
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="site-footer" id="contact" aria-label="Site Footer">
+    <footer className="site-footer" aria-label="Footer">
       <div className="footer-inner">
         <div className="footer-top-row">
-          {/* Brand & Mission */}
           <div className="footer-brand-col">
-            <div className="footer-monogram-wrap">
-              <span className="footer-monogram">NP</span>
-              <span className="footer-brand-title">Nisarg Patel</span>
-            </div>
+            <span className="footer-brand-title">{PROFILE_CONFIG.brandMark}</span>
             <p className="footer-desc">
-              Engineering beyond convention. Advancing robotics, autonomous systems,
-              embedded hardware architectures, and intelligent machines.
+              Engineering beyond boundaries — robotics, underwater platforms, UAV simulation, and
+              embedded hardware integration.
             </p>
           </div>
 
-          {/* Navigation Links */}
-          <div className="footer-links-col">
-            <span className="footer-col-heading">Navigation</span>
-            <a href="#home" className="footer-link" onClick={(e) => { e.preventDefault(); scrollTo('home'); }}>
+          <nav className="footer-nav-links" aria-label="Footer Navigation">
+            <button type="button" className="footer-link" onClick={() => onNavigate('home')}>
               Home
-            </a>
-            <a href="#domains" className="footer-link" onClick={(e) => { e.preventDefault(); scrollTo('domains'); }}>
-              Engineering Domains
-            </a>
-            <a href="#projects" className="footer-link" onClick={(e) => { e.preventDefault(); scrollTo('projects'); }}>
-              Selected Work
-            </a>
-            <a href="#about" className="footer-link" onClick={(e) => { e.preventDefault(); scrollTo('home'); }}>
+            </button>
+            <button type="button" className="footer-link" onClick={() => onNavigate('about')}>
               About
-            </a>
-          </div>
+            </button>
+            <button type="button" className="footer-link" onClick={() => onNavigate('domains')}>
+              Domains
+            </button>
+            <button type="button" className="footer-link" onClick={() => onNavigate('projects')}>
+              Projects
+            </button>
+            <button type="button" className="footer-link" onClick={() => onNavigate('contact')}>
+              Contact
+            </button>
+          </nav>
 
-          {/* Contact Section Placeholder (No invented details) */}
-          <div className="footer-contact-col" id="about">
-            <span className="footer-col-heading">Collaboration</span>
-            <div className="contact-placeholder-box">
-              <div className="contact-box-title">Research &amp; Inquiries</div>
-              <p className="contact-box-text">
-                Available for engineering technical consultation, autonomous systems
-                design, and advanced robotics research inquiries.
-              </p>
-            </div>
-          </div>
+          <button
+            type="button"
+            className="footer-top-btn"
+            onClick={handleBackToTop}
+            aria-label="Back to top"
+          >
+            <ArrowUp size={15} />
+            <span>Back to Top</span>
+          </button>
         </div>
 
-        {/* Bottom Bar */}
         <div className="footer-bottom-bar">
-          <div className="footer-status-pill">
-            <span className="pulse-dot" />
-            <span>SYSTEM STABLE // 2026.11</span>
-          </div>
-
-          <div>
-            &copy; {new Date().getFullYear()} Nisarg Patel. All rights reserved.
-          </div>
-
-          <div>
-            REACT 19 · TYPESCRIPT · VITE · LIQUID GLASS
-          </div>
+          <span>&copy; {new Date().getFullYear()} {PROFILE_CONFIG.name}</span>
+          <a
+            href={PROFILE_CONFIG.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-github-link"
+          >
+            GitHub ({PROFILE_CONFIG.githubHandle})
+          </a>
         </div>
       </div>
     </footer>

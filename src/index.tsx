@@ -4,6 +4,13 @@ import App from './App';
 import './styles/reset.css';
 import './styles/variables.css';
 
+const baseUrl = import.meta.env.BASE_URL || '/';
+const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+document.documentElement.style.setProperty(
+  '--vice-backdrop-url',
+  `url("${normalizedBase}images/vice-city-sunset-hd.jpg")`
+);
+
 const rootElement = document.getElementById('root');
 
 if (!rootElement) {
