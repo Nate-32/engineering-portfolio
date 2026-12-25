@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Play, X } from 'lucide-react';
 import { PROFILE_CONFIG } from '../data/portfolioData';
 import './navbar.css';
 
 interface NavbarProps {
   activeSection: string;
   onNavigate: (sectionId: string) => void;
+  onReplayIntro?: () => void;
 }
 
 const NAV_ITEMS = [
@@ -16,12 +17,23 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
+export default function Navbar({
+  activeSection,
+  onNavigate,
+  onReplayIntro,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     onNavigate(id);
+  };
+
+  const handleReplay = () => {
+    setMobileOpen(false);
+    if (onReplayIntro) {
+      onReplayIntro();
+    }
   };
 
   return (
@@ -53,6 +65,19 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
         </nav>
 
         <div className="nav-cta-zone">
+          {onReplayIntro && (
+            <button
+              type="button"
+              className="nav-intro-btn"
+              onClick={handleReplay}
+              title="Play cinematic intro"
+              aria-label="Play cinematic intro"
+            >
+              <Play size={13} fill="currentColor" />
+              <span>Intro</span>
+            </button>
+          )}
+
           <button
             type="button"
             className="nav-primary-cta"
@@ -85,6 +110,16 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
               {item.label}
             </button>
           ))}
+          {onReplayIntro && (
+            <button
+              type="button"
+              className="mobile-nav-link mobile-intro-link"
+              onClick={handleReplay}
+            >
+              <Play size={13} fill="currentColor" />
+              <span>Play Intro</span>
+            </button>
+          )}
         </nav>
       )}
     </header>

@@ -84,7 +84,7 @@
 .app-container.intro-holding .hero-visual-col,
 .app-container.intro-holding .navbar-wrapper {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(24px, 12px, 0) scale(0.982);
 }
 
 .app-container.intro-revealed .hero-headline-media,
@@ -95,15 +95,17 @@
 .app-container.intro-revealed .hero-visual-col,
 .app-container.intro-revealed .navbar-wrapper {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 720ms var(--ease-out), transform 780ms var(--ease-out);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Elegant reveal order: Headline -> Navbar -> Copy & CTAs -> VIKRANT Terminal */
-.app-container.intro-revealed .hero-headline-media { transition-delay: 60ms; }
-.app-container.intro-revealed .navbar-wrapper { transition-delay: 200ms; }
-.app-container.intro-revealed .hero-kicker { transition-delay: 240ms; }
-.app-container.intro-revealed .hero-subtext { transition-delay: 320ms; }
+/* Seamless whip-settle reveal order matching the video exit */
+.app-container.intro-revealed .hero-headline-media { transition-delay: 70ms; }
+.app-container.intro-revealed .hero-visual-col { transition-delay: 180ms; }
+.app-container.intro-revealed .navbar-wrapper { transition-delay: 220ms; }
+.app-container.intro-revealed .hero-kicker { transition-delay: 260ms; }
+.app-container.intro-revealed .hero-subtext { transition-delay: 330ms; }
 .app-container.intro-revealed .hero-actions { transition-delay: 400ms; }
 .app-container.intro-revealed .hero-hud-strip { transition-delay: 480ms; }
-.app-container.intro-revealed .hero-visual-col { transition-delay: 300ms; }

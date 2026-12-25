@@ -17,6 +17,8 @@ const INTRO_STORAGE_KEY = 'np_aventador_intro_seen_v1';
 
 function shouldPlayIntroInitially(): boolean {
   if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('intro') === '1') return true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
     return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1';
@@ -31,6 +33,7 @@ export default function App() {
   const [activeDomainFilter, setActiveDomainFilter] = useState<DomainId | 'all'>('all');
 
   const [showIntro, setShowIntro] = useState<boolean>(shouldPlayIntroInitially);
+  const [introSound, setIntroSound] = useState(false);
   const [revealState, setRevealState] = useState<'holding' | 'revealed'>(() =>
     shouldPlayIntroInitially() ? 'holding' : 'revealed'
   );
@@ -51,6 +54,7 @@ export default function App() {
 
   const handleReplayIntro = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    setIntroSound(true);
     setRevealState('holding');
     setShowIntro(true);
   }, []);
@@ -113,7 +117,11 @@ export default function App() {
     <div className={`app-container ${revealState === 'holding' ? 'intro-holding' : 'intro-revealed'}`}>
       <LiquidBackground />
 
-      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+      <Navbar
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+        onReplayIntro={handleReplayIntro}
+      />
 
       <main className="main-content">
         <Hero
@@ -139,6 +147,7 @@ export default function App() {
         <CinematicIntro
           onRevealStart={handleRevealStart}
           onComplete={handleIntroComplete}
+          startWithSound={introSound}
         />
       )}
     </div>
