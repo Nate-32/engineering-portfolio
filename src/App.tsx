@@ -13,7 +13,7 @@ import type { DomainId } from './data/portfolioData';
 import './App.css';
 
 const OBSERVED_SECTIONS = ['home', 'about', 'domains', 'projects', 'contact'];
-const INTRO_STORAGE_KEY = 'np_aventador_intro_seen_v1';
+const INTRO_STORAGE_KEY = 'np_text_intro_seen_v1';
 
 function shouldPlayIntroInitially(): boolean {
   if (typeof window === 'undefined') return false;
@@ -33,7 +33,6 @@ export default function App() {
   const [activeDomainFilter, setActiveDomainFilter] = useState<DomainId | 'all'>('all');
 
   const [showIntro, setShowIntro] = useState<boolean>(shouldPlayIntroInitially);
-  const [introSound, setIntroSound] = useState(false);
   const [revealState, setRevealState] = useState<'holding' | 'revealed'>(() =>
     shouldPlayIntroInitially() ? 'holding' : 'revealed'
   );
@@ -54,7 +53,6 @@ export default function App() {
 
   const handleReplayIntro = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    setIntroSound(true);
     setRevealState('holding');
     setShowIntro(true);
   }, []);
@@ -114,7 +112,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className={`app-container ${revealState === 'holding' ? 'intro-holding' : 'intro-revealed'}`}>
+    <div
+      className={`app-container ${revealState === 'holding' ? 'intro-holding' : 'intro-revealed'} ${showIntro ? '' : 'intro-settled'}`}
+    >
       <LiquidBackground />
 
       <Navbar
@@ -147,7 +147,6 @@ export default function App() {
         <CinematicIntro
           onRevealStart={handleRevealStart}
           onComplete={handleIntroComplete}
-          startWithSound={introSound}
         />
       )}
     </div>

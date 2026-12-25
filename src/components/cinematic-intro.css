@@ -1,236 +1,156 @@
 /* ==========================================================================
-   CINEMATIC VIDEO INTRO — WHIP-PAN DISSOLVE INTO HERO
+   CLEAN TYPOGRAPHY INTRO — APPEAR CENTER & GLIDE TO HERO POSITION
    ========================================================================== */
 
-.cinema-intro {
+.text-intro {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: #030208;
+  pointer-events: auto;
   overflow: hidden;
+}
+
+.text-intro.is-moving,
+.text-intro.is-skipping {
+  pointer-events: none;
+}
+
+/* Deep translucent Vice City veil melting away as the headline glides home */
+.text-intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 88% 72% at 50% 48%,
+    rgba(24, 11, 44, 0.96) 0%,
+    rgba(8, 5, 19, 0.985) 68%,
+    rgba(4, 2, 10, 0.995) 100%
+  );
   opacity: 1;
-  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity;
 }
 
-.cinema-intro.is-exiting {
+.text-intro.is-moving .text-intro-backdrop {
   opacity: 0;
-  pointer-events: none;
 }
 
-.cinema-intro.is-skipping {
-  transition-duration: 0.44s;
-}
-
-.cinema-video-stage {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: #030208;
-  transform: scale(1) translateX(0);
-  filter: blur(0px) brightness(1);
-  transition:
-    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 1.05s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, filter;
-}
-
-/* Matches the video's right-to-left whip-pan motion blur seamlessly */
-.cinema-intro.is-exiting .cinema-video-stage {
-  transform: scale(1.08) translateX(-3%);
-  filter: blur(12px) brightness(1.16) saturate(1.22);
-}
-
-.cinema-intro.is-skipping .cinema-video-stage {
-  transition-duration: 0.44s;
-  transform: scale(1.04) translateX(-1.2%);
-  filter: blur(6px);
-}
-
-.cinema-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  opacity: 0.92;
-  transition: opacity 0.45s ease-out;
-}
-
-.cinema-video.is-ready {
-  opacity: 1;
-}
-
-/* ---------- WHIP-PAN ANAMORPHIC LIGHT TRANSITION ---------- */
-.cinema-whip-flash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.text-intro.is-skipping .text-intro-backdrop {
   opacity: 0;
-  z-index: 3;
-  background:
-    radial-gradient(ellipse 95% 65% at 50% 50%, rgba(255, 86, 168, 0.44) 0%, rgba(130, 58, 210, 0.30) 48%, rgba(0, 229, 255, 0.14) 80%, transparent 100%);
-  mix-blend-mode: screen;
+  transition-duration: 0.24s;
 }
 
-.cinema-intro.is-exiting .cinema-whip-flash {
-  animation: whip-flash-bloom 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.cinema-whip-streak {
+/* Subtle ambient sunset glow behind center title */
+.text-intro-glow {
   position: absolute;
   top: 50%;
-  left: -30%;
-  width: 160%;
-  height: 5px;
-  pointer-events: none;
-  z-index: 4;
-  opacity: 0;
-  transform: translateY(-50%) translateX(40%);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 229, 255, 0.7) 26%,
-    rgba(255, 255, 255, 0.96) 50%,
-    rgba(255, 46, 147, 0.85) 74%,
+  left: 50%;
+  width: min(74vw, 760px);
+  height: min(40vh, 300px);
+  transform: translate(-50%, -50%) scale(0.82);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 46, 147, 0.26) 0%,
+    rgba(157, 78, 221, 0.16) 46%,
+    rgba(0, 229, 255, 0.08) 72%,
     transparent 100%
   );
-  box-shadow:
-    0 0 28px rgba(255, 46, 147, 0.85),
-    0 0 58px rgba(0, 229, 255, 0.55);
-  filter: blur(1.5px);
-  mix-blend-mode: screen;
-}
-
-.cinema-intro.is-exiting .cinema-whip-streak {
-  animation: whip-streak-slash 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* ---------- CINEMA LETTERBOX BARS ---------- */
-.cinema-letterbox-top,
-.cinema-letterbox-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 5.5vh;
-  max-height: 44px;
-  background: #030208;
+  filter: blur(52px);
+  opacity: 0;
+  animation: intro-glow-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   pointer-events: none;
-  z-index: 5;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cinema-letterbox-top {
-  top: 0;
+/* Outer element exclusively driven by JS FLIP / Web Animations API flight */
+.text-intro-flyer {
+  position: fixed;
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
 }
 
-.cinema-letterbox-bottom {
-  bottom: 0;
+/* Inner image exclusively handles clean pop-up fade & shadow settle */
+.text-intro-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.88) translateY(10px);
+  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 24px rgba(255, 46, 147, 0.28));
+  will-change: transform, opacity, filter;
+  animation: intro-text-appear 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.cinema-intro.is-exiting .cinema-letterbox-top {
-  transform: translateY(-100%);
+.text-intro.is-moving .text-intro-img {
+  filter: drop-shadow(0 6px 22px rgba(4, 3, 12, 0.72));
+  transition: filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cinema-intro.is-exiting .cinema-letterbox-bottom {
-  transform: translateY(100%);
+.text-intro.is-skipping .text-intro-flyer {
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
 }
 
-/* ---------- CONTROLS ---------- */
-.cinema-controls {
+/* Minimal Skip control */
+.text-intro-skip {
   position: fixed;
   top: 1.35rem;
   right: 1.35rem;
   z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.cinema-ctrl-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 40px;
-  padding: 0.5rem 0.95rem;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
   border-radius: 8px;
-  background: rgba(14, 10, 28, 0.55);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(248, 250, 252, 0.82);
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  white-space: nowrap;
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition: background 160ms ease, color 160ms ease, opacity 240ms ease;
 }
 
-.cinema-ctrl-btn:hover {
-  background: rgba(28, 18, 52, 0.78);
-  border-color: var(--accent-cyan-border);
-  transform: translateY(-1px);
+.text-intro-skip:hover {
+  background: rgba(255, 46, 147, 0.2);
+  border-color: rgba(255, 46, 147, 0.5);
+  color: #ffffff;
 }
 
-.cinema-skip-btn {
-  border-color: rgba(255, 46, 147, 0.48);
-}
-
-.cinema-skip-btn:hover {
-  border-color: var(--accent-pink);
-  background: rgba(255, 46, 147, 0.26);
-}
-
-/* ---------- BOTTOM PROGRESS HAIRLINE ---------- */
-.cinema-progress-track {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.14);
-  z-index: 10;
+.text-intro.is-moving .text-intro-skip,
+.text-intro.is-skipping .text-intro-skip {
+  opacity: 0;
   pointer-events: none;
 }
 
-.cinema-progress-fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-pink) 65%, var(--accent-coral) 100%);
-  transform-origin: left center;
-  transform: scaleX(0);
-  will-change: transform;
+@keyframes intro-text-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
-@keyframes whip-flash-bloom {
-  0% { opacity: 0; transform: scale(0.95); }
-  28% { opacity: 0.9; transform: scale(1.04); }
-  100% { opacity: 0; transform: scale(1.12); }
-}
-
-@keyframes whip-streak-slash {
-  0% { opacity: 0; transform: translateY(-50%) translateX(35%) scaleY(0.6); }
-  32% { opacity: 1; transform: translateY(-50%) translateX(0%) scaleY(2.2); }
-  100% { opacity: 0; transform: translateY(-50%) translateX(-42%) scaleY(0.5); }
+@keyframes intro-glow-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 @media (max-width: 768px) {
-  .cinema-controls {
-    top: 0.9rem;
-    right: 0.9rem;
-  }
-
-  .cinema-letterbox-top,
-  .cinema-letterbox-bottom {
-    height: 4vh;
-    max-height: 28px;
-  }
-
-  /* Lighter mobile transition without heavy full-screen blur */
-  .cinema-intro.is-exiting .cinema-video-stage {
-    transform: scale(1.06) translateX(-2%);
-    filter: brightness(1.12);
+  .text-intro-skip {
+    top: 1rem;
+    right: 1rem;
   }
 }
