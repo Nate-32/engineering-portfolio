@@ -3,7 +3,7 @@ name: Deploy Engineering Portfolio
 
 on:
   push:
-    branches: ["ai-studio-rebuild"]
+    branches: ["main", "ai-studio-rebuild"]
   workflow_dispatch:
 
 permissions:
