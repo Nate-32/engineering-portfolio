@@ -4,7 +4,7 @@
   width: 100%;
   margin-top: 2rem;
   border-top: 1px solid var(--border-hairline);
-  background: rgba(8, 6, 18, 0.86);
+  background: rgba(14, 10, 30, 0.36);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   padding: 2.75rem var(--container-pad) 2rem;
@@ -63,6 +63,13 @@
 
 .footer-link:hover {
   color: var(--accent-cyan);
+}
+
+.footer-action-group {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
 }
 
 .footer-top-btn {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import LiquidBackground from './components/LiquidBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -8,15 +8,52 @@ import ProjectsSection from './components/ProjectsSection';
 import TechStack from './components/TechStack';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import CinematicIntro from './components/CinematicIntro';
 import type { DomainId } from './data/portfolioData';
 import './App.css';
 
 const OBSERVED_SECTIONS = ['home', 'about', 'domains', 'projects', 'contact'];
+const INTRO_STORAGE_KEY = 'np_aventador_intro_seen_v1';
+
+function shouldPlayIntroInitially(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProjectId, setSelectedProjectId] = useState('vikrant');
   const [activeDomainFilter, setActiveDomainFilter] = useState<DomainId | 'all'>('all');
+
+  const [showIntro, setShowIntro] = useState<boolean>(shouldPlayIntroInitially);
+  const [revealState, setRevealState] = useState<'holding' | 'revealed'>(() =>
+    shouldPlayIntroInitially() ? 'holding' : 'revealed'
+  );
+
+  const handleRevealStart = useCallback(() => {
+    setRevealState('revealed');
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+    setRevealState('revealed');
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setRevealState('holding');
+    setShowIntro(true);
+  }, []);
 
   const handleNavigate = (sectionId: string) => {
     setActiveSection(sectionId);
@@ -73,7 +110,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${revealState === 'holding' ? 'intro-holding' : 'intro-revealed'}`}>
       <LiquidBackground />
 
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
@@ -96,7 +133,14 @@ export default function App() {
         <ContactSection />
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} onReplayIntro={handleReplayIntro} />
+
+      {showIntro && (
+        <CinematicIntro
+          onRevealStart={handleRevealStart}
+          onComplete={handleIntroComplete}
+        />
+      )}
     </div>
   );
 }

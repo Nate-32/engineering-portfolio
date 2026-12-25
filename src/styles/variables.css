@@ -1,39 +1,41 @@
 :root {
   /* Palette: Modern Vice City Sunset x Dark Liquid Glass */
-  --bg-canvas: #080612;
-  --bg-elevated: rgba(15, 11, 28, 0.78);
-  --bg-surface: rgba(19, 14, 35, 0.72);
-  --bg-surface-hover: rgba(27, 20, 48, 0.86);
-  --bg-surface-subtle: rgba(255, 255, 255, 0.035);
+  --bg-canvas: #0b071a;
+  --bg-elevated: rgba(16, 11, 34, 0.34);
+  --bg-surface: rgba(18, 12, 38, 0.26);
+  --bg-surface-hover: rgba(28, 19, 54, 0.38);
+  --bg-surface-subtle: rgba(255, 255, 255, 0.06);
 
   --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
 
   /* Neon & Sunset Accents (10% Focal Budget) */
   --accent-pink: #ff2e93;
-  --accent-pink-soft: rgba(255, 46, 147, 0.14);
-  --accent-pink-border: rgba(255, 46, 147, 0.42);
+  --accent-pink-soft: rgba(255, 46, 147, 0.18);
+  --accent-pink-border: rgba(255, 46, 147, 0.52);
   --accent-cyan: #00e5ff;
-  --accent-cyan-soft: rgba(0, 229, 255, 0.12);
-  --accent-cyan-border: rgba(0, 229, 255, 0.4);
+  --accent-cyan-soft: rgba(0, 229, 255, 0.15);
+  --accent-cyan-border: rgba(0, 229, 255, 0.48);
   --accent-violet: #9d4edd;
   --accent-coral: #ff7b54;
   --accent-emerald: #34d399;
   --accent-amber: #fbbf24;
 
   /* Borders & Glass Surfaces */
-  --border-hairline: rgba(255, 255, 255, 0.1);
-  --border-glass: rgba(255, 255, 255, 0.15);
-  --glass-blur: blur(20px) saturate(160%);
-  --glass-blur-sm: blur(12px) saturate(140%);
+  --border-hairline: rgba(255, 255, 255, 0.16);
+  --border-glass: rgba(255, 255, 255, 0.24);
+  --glass-blur: blur(18px) saturate(185%);
+  --glass-blur-sm: blur(14px) saturate(170%);
 
-  /* Shadows */
-  --shadow-glass: 0 20px 50px -12px rgba(0, 0, 0, 0.7),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --shadow-glow-pink: 0 0 24px rgba(255, 46, 147, 0.35);
-  --shadow-glow-cyan: 0 0 24px rgba(0, 229, 255, 0.28);
+  /* Shadows & Liquid Glass Specular Highlights */
+  --shadow-glass: 0 20px 50px -14px rgba(0, 0, 0, 0.52),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                  inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+                  inset 1px 0 0 rgba(255, 255, 255, 0.1);
+  --shadow-glow-pink: 0 0 26px rgba(255, 46, 147, 0.42);
+  --shadow-glow-cyan: 0 0 26px rgba(0, 229, 255, 0.34);
 
   /* Typography (2+1 System) */
   --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;

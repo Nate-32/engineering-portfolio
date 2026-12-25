@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PROFILE_CONFIG } from '../data/portfolioData';
+import { PROFILE_CONFIG, assetUrl } from '../data/portfolioData';
 import VikrantRovVisual from './VikrantRovVisual';
 import './hero.css';
 
@@ -22,9 +22,16 @@ export default function Hero({
             {PROFILE_CONFIG.roleLabel}
           </p>
 
-          <h1 className="hero-headline">
-            Engineering Beyond{' '}
-            <span className="headline-accent">Boundaries.</span>
+          <h1 className="hero-headline-media">
+            <img
+              src={assetUrl('assets/aistudio/image_552f533c.png')}
+              alt="Engineering Beyond Boundaries."
+              className="hero-headline-img"
+              width={2172}
+              height={724}
+              decoding="async"
+              referrerPolicy="no-referrer"
+            />
           </h1>
 
           <p className="hero-subtext">

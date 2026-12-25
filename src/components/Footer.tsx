@@ -1,12 +1,13 @@
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Play } from 'lucide-react';
 import { PROFILE_CONFIG } from '../data/portfolioData';
 import './footer.css';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
+  onReplayIntro?: () => void;
 }
 
-export default function Footer({ onNavigate }: FooterProps) {
+export default function Footer({ onNavigate, onReplayIntro }: FooterProps) {
   const handleBackToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -41,15 +42,28 @@ export default function Footer({ onNavigate }: FooterProps) {
             </button>
           </nav>
 
-          <button
-            type="button"
-            className="footer-top-btn"
-            onClick={handleBackToTop}
-            aria-label="Back to top"
-          >
-            <ArrowUp size={15} />
-            <span>Back to Top</span>
-          </button>
+          <div className="footer-action-group">
+            {onReplayIntro && (
+              <button
+                type="button"
+                className="footer-top-btn"
+                onClick={onReplayIntro}
+                aria-label="Replay intro sequence"
+              >
+                <Play size={13} />
+                <span>Replay Intro</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="footer-top-btn"
+              onClick={handleBackToTop}
+              aria-label="Back to top"
+            >
+              <ArrowUp size={15} />
+              <span>Back to Top</span>
+            </button>
+          </div>
         </div>
 
         <div className="footer-bottom-bar">

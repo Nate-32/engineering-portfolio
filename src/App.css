@@ -41,6 +41,7 @@
   text-transform: uppercase;
   color: var(--accent-cyan);
   margin-bottom: 0.5rem;
+  text-shadow: 0 1px 12px rgba(8, 6, 18, 0.7);
 }
 
 .section-heading {
@@ -51,6 +52,7 @@
   letter-spacing: -0.02em;
   color: var(--text-primary);
   text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(8, 6, 18, 0.65);
 }
 
 .section-lead {
@@ -58,6 +60,7 @@
   line-height: 1.6;
   color: var(--text-muted);
   max-width: 44ch;
+  text-shadow: 0 1px 12px rgba(8, 6, 18, 0.7);
 }
 
 @media (max-width: 768px) {
@@ -71,3 +74,36 @@
     gap: 0.75rem;
   }
 }
+
+/* ---------- CONTINUOUS CINEMATIC HERO REVEAL ---------- */
+.app-container.intro-holding .hero-headline-media,
+.app-container.intro-holding .hero-kicker,
+.app-container.intro-holding .hero-subtext,
+.app-container.intro-holding .hero-actions,
+.app-container.intro-holding .hero-hud-strip,
+.app-container.intro-holding .hero-visual-col,
+.app-container.intro-holding .navbar-wrapper {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.app-container.intro-revealed .hero-headline-media,
+.app-container.intro-revealed .hero-kicker,
+.app-container.intro-revealed .hero-subtext,
+.app-container.intro-revealed .hero-actions,
+.app-container.intro-revealed .hero-hud-strip,
+.app-container.intro-revealed .hero-visual-col,
+.app-container.intro-revealed .navbar-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 720ms var(--ease-out), transform 780ms var(--ease-out);
+}
+
+/* Elegant reveal order: Headline -> Navbar -> Copy & CTAs -> VIKRANT Terminal */
+.app-container.intro-revealed .hero-headline-media { transition-delay: 60ms; }
+.app-container.intro-revealed .navbar-wrapper { transition-delay: 200ms; }
+.app-container.intro-revealed .hero-kicker { transition-delay: 240ms; }
+.app-container.intro-revealed .hero-subtext { transition-delay: 320ms; }
+.app-container.intro-revealed .hero-actions { transition-delay: 400ms; }
+.app-container.intro-revealed .hero-hud-strip { transition-delay: 480ms; }
+.app-container.intro-revealed .hero-visual-col { transition-delay: 300ms; }
